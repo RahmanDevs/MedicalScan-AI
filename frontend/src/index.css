@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Dominant Bright Healthcare Surfaces */
+  --color-canvas: #f7faf8;
+  --color-surface: #ffffff;
+  --color-subtle: #f1f6f3;
+  --color-line: #e3ece7;
+  --color-line-strong: #cddbd4;
+
+  /* Clinical Text Hierarchy */
+  --color-ink: #0f1f18;
+  --color-ink-secondary: #475c53;
+  --color-ink-muted: #6f837a;
+
+  /* Primary Clinical Green */
+  --color-clinical: #0e9f57;
+  --color-clinical-hover: #0a7e44;
+  --color-clinical-soft: #ecfdf3;
+  --color-clinical-border: #b7ebd0;
+  --color-clinical-ink: #065f3a;
+
+  /* Subtle Crimson Touch-Tone (Clinical Priority & Critical Alert) */
+  --color-critical: #dc2626;
+  --color-critical-hover: #b91c1c;
+  --color-critical-soft: #fef2f2;
+  --color-critical-border: #fecaca;
+  --color-critical-ink: #991b1b;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  /* Lenis Smooth Scroll Support */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  /* Accessible focus ring in clinical green */
+  :focus-visible {
+    outline: 2px solid var(--color-clinical);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom Range Slider for DICOM Slice Navigation */
+input[type="range"].dicom-slider {
+  accent-color: #0e9f57;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
